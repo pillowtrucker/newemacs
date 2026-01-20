@@ -1078,6 +1078,7 @@ use one of the alternative solutions instead:
 (use-package ansible-doc)
 (add-hook 'ansible-hook 'ansible-auto-decrypt-encrypt)
 (add-hook 'yaml-mode-hook '(lambda () (ansible-mode 1)))
+(use-package bpftrace-mode)
 ;(provide 'init)
 
 ;; Local Variables:
