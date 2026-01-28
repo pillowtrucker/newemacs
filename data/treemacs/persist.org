@@ -1,0 +1,21 @@
+#+TITLE: Edit Treemacs Workspaces & Projects
+# Call ~treemacs-finish-edit~ or press ~C-c C-c~ when done.
+# [[https://github.com/Alexander-Miller/treemacs#conveniently-editing-your-projects-and-workspaces][Click here for detailed documentation.]]
+# To cancel you can simply kill this buffer.
+
+* Default
+** nixos
+ - path :: /etc/nixos
+** wrath
+ - path :: ~
+* No Tab
+** nixos
+ - path :: /etc/nixos
+** szhrmk-flake
+ - path :: ~/szhrmk-flake
+** cosmic-flake
+ - path :: ~/cosmic-flake
+** nixpkgs
+ - path :: ~/nixpkgs
+** lc
+ - path :: ~/lc

@@ -17,7 +17,7 @@
             fenix.overlays.default
             (final: prev: {
 
-              llvmPackages = final.llvmPackages_19;
+#              llvmPackages = final.llvmPackages_20;
               #              racket = prev.racket.overrideAttrs (oldAttrs: {
               #                configureFlags = prev.lib.lists.remove "--disable-libs"
               #                 oldAttrs.configureFlags;
@@ -45,10 +45,10 @@
             dbus # for nvidia-powerd
             udev # device management
             #              clangStdenv
-            llvmPackages_19.llvm
-            llvmPackages_19.stdenv
-            llvmPackages_19.stdenv.cc
-            llvmPackages_19.stdenv.cc.cc.lib
+            llvmPackages.llvm
+            llvmPackages.stdenv
+            llvmPackages.stdenv.cc
+            llvmPackages.stdenv.cc.cc.lib
             zlib
             ncurses
             #            libvterm-neovim
@@ -59,12 +59,12 @@
           APPEND_LIBRARY_PATH = with pkgs;
             lib.makeLibraryPath [
               fenix.packages.${system}.complete.toolchain
-              llvmPackages_19.llvm
+              llvmPackages.llvm
               ncurses
 
-              llvmPackages_19.stdenv.cc
-              llvmPackages_19.stdenv.cc.cc
-              llvmPackages_19.stdenv.cc.cc.lib
+              llvmPackages.stdenv.cc
+              llvmPackages.stdenv.cc.cc
+              llvmPackages.stdenv.cc.cc.lib
               openssl
               fontconfig
               zlib
