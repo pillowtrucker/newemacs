@@ -26,8 +26,10 @@
 ;; rustc, cargo, rust-analyzer, clippy-driver, rustfmt, clang and clangd
 ;; starts with it unset, with no library reported missing.)
 ;;
-;; Deliberately not carried over from the Nix shell: nixfmt (only for Nix
-;; files), and the LD_LIBRARY_PATH itself (see above).
+;; Deliberately not carried over from the Nix shell: the LD_LIBRARY_PATH
+;; itself (see above).  nixfmt comes from goonix (gnu/packages/haskell-apps)
+;; instead of Nix; Nix files edited outside this shell need nixfmt in the
+;; home profile as well.
 ;;
 ;; The toolchains are a library input from a checkout beside this one, as in
 ;; the other project flakes: `guix flake lock` records its commit.  A
@@ -51,6 +53,7 @@
                  (gnu packages compression)
                  (gnu packages fontutils)
                  (gnu packages glib)
+                 (gnu packages haskell-apps)
                  (gnu packages linux)
                  (gnu packages ncurses)
                  (gnu packages pkg-config)
@@ -81,7 +84,7 @@
     ;; the shell's general tools.
     (define libraries
       (list openssl fontconfig dbus eudev zlib ncurses libtool))
-    (define tools (list pkg-config python git))
+    (define tools (list pkg-config python git nixfmt))
 
     `((shells
        (default . ,(shell (packages (append (list rust cxx)
